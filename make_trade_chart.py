@@ -133,12 +133,19 @@ def main():
         ax.text(xp, yp, head, fontsize=12, fontweight="bold", family=SANS, color=INDIGO, ha=ha, va="baseline")
         ax.text(xp, yp - ymax * 0.05, body, fontsize=12, family=SANS, color=INK, ha=ha, va="baseline")
 
-    if peak_y != last_y:
-        ha = "left" if peak_y < (xs[0] + xs[-1]) / 2 else "right"
-        note(peak_y + (0.3 if ha == "left" else -0.3), peak_v / 1e6 + ymax * 0.1,
-             f"Peak: {fmt_usd(peak_v)}", f"in {peak_y}", ha)
-    note(xs[-1], max(ys[-5:]) + ymax * 0.12,
-         f"{last_y}: {fmt_usd(last_v)}", f"vs {fmt_usd(first_v)} in {first_y}", "right")
+    if peak_y != last_y and xs[-1] - peak_y <= 5:
+        # Peak close to the end: one combined note to the left of the peak, clear of the line
+        ax.text(peak_y - 0.4, peak_v / 1e6, f"Peak: {fmt_usd(peak_v)} in {peak_y}", fontsize=12,
+                fontweight="bold", family=SANS, color=INDIGO, ha="right", va="center")
+        ax.text(peak_y - 0.4, peak_v / 1e6 - ymax * 0.06, f"{last_y}: {fmt_usd(last_v)} (vs {fmt_usd(first_v)} in {first_y})".replace("$", r"\$"),
+                fontsize=12, family=SANS, color=INK, ha="right", va="center")
+    else:
+        if peak_y != last_y:
+            ha = "left" if peak_y < (xs[0] + xs[-1]) / 2 else "right"
+            note(peak_y + (0.3 if ha == "left" else -0.3), peak_v / 1e6 + ymax * 0.1,
+                 f"Peak: {fmt_usd(peak_v)}", f"in {peak_y}", ha)
+        note(xs[-1], max(ys[-5:]) + ymax * 0.12,
+             f"{last_y}: {fmt_usd(last_v)}", f"vs {fmt_usd(first_v)} in {first_y}", "right")
 
     # Top buyers box (bottom right of plot)
     by = ymax * 0.97 if peak_y == last_y else ymax * 0.97
