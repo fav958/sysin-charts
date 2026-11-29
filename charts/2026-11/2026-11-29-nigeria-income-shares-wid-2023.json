@@ -1,0 +1,6 @@
+{"type":"hbar","sort":false,"title":"Of every 100 naira earned in Nigeria, the top *1%* take 11; the bottom half, 17",
+ "subtitle":"Share of national income by group, before tax, 2023. Groups add up to the whole population.",
+ "unit":{"prefix":"₦","decimals":0},
+ "bars":[{"label":"Top 1%","value":11,"highlight":true},{"label":"Next 9%","value":31},{"label":"Middle 40%","value":41},{"label":"Bottom 50%","value":17,"highlight":true}],
+ "source":"World Inequality Database, 2023 (via EUAA Nigeria country focus).",
+ "note":"Top 1% 11.4%, top 10% 42.1%, bottom 50% 16.7%; other groups derived."}
