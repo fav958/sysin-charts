@@ -1,0 +1,8 @@
+{"type":"line","title":"By 2070, over a quarter of humanity will live in *sub-Saharan Africa*",
+ "subtitle":"Sub-Saharan Africa's share of the world's population, Christians and Muslims, %, 2020–2070 (projections from 2030).",
+ "unit":{"suffix":"%","decimals":1},
+ "series":[{"name":"Christians","points":{"2020":30.7,"2030":35.7,"2040":40.6,"2050":45.3,"2060":49.8,"2070":53.9}},
+           {"name":"Muslims","points":{"2020":18.2,"2030":20.3,"2040":22.2,"2050":23.9,"2060":25.5,"2070":26.9}},
+           {"name":"Population","points":{"2020":14.3,"2030":16.7,"2040":19.2,"2050":21.7,"2060":24.2,"2070":26.7}}],
+ "source":"Pew Research Center, The Future of World Religions, 2020–2070 (Nov 2026).",
+ "note":"Shares computed from Pew's counts."}
