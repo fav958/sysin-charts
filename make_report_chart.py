@@ -74,7 +74,7 @@ def fmt(v, unit, short=False):
 def header(fig, spec):
     r = fig.canvas.get_renderer()
     y = 0.915
-    for line in textwrap.wrap(spec["title"], width=30)[:3]:
+    for line in textwrap.wrap(spec["title"], width=30, break_on_hyphens=False)[:3]:
         x = 0.06
         for i, part in enumerate(line.split("*")):
             if not part:
@@ -147,9 +147,12 @@ def draw_line(fig, ax, spec, unit):
             ax.fill_between(xs, ys, lo, color=c, alpha=0.07, lw=0, zorder=1)
         ax.plot(xs, ys, color=c, lw=3.2, zorder=3, solid_capstyle="round")
         ax.scatter(xs, ys, s=46, color=c, edgecolor="white", linewidth=1.6, zorder=4)
-        # label first and last values
-        ax.text(xs[0], ys[0] + (hi - lo) * 0.035, fmt(ys[0], unit), fontsize=11.5, family=SANS,
-                color=c, ha="center", va="bottom", fontweight="bold")
+        # label first values: above the point, or below it if another series starts just above
+        others = [sorted((int(k), v) for k, v in o["points"].items())[0][1] for o in series if o is not s]
+        clash = any(0 < o - ys[0] < (hi - lo) * 0.12 for o in others)
+        off = -(hi - lo) * 0.035 if clash else (hi - lo) * 0.035
+        ax.text(xs[0], ys[0] + off, fmt(ys[0], unit), fontsize=11.5, family=SANS,
+                color=c, ha="center", va="top" if clash else "bottom", fontweight="bold")
         ends.append([xs[-1], ys[-1], s["name"], c])
     # end labels, nudged apart so they never overlap
     ends.sort(key=lambda e: e[1])
