@@ -1,0 +1,5 @@
+{"type":"hbar","title":"Where *Ondo* sits on the SysIN State Index",
+ "subtitle":"SysIN State Index score (0–100), states ranked 20th to 34th of 36.",
+ "unit":{"decimals":1},
+ "bars":[{"label":"Ekiti","value":56.6},{"label":"Kebbi","value":56.6},{"label":"Osun","value":56.0},{"label":"Yobe","value":54.4},{"label":"Kogi","value":52.3},{"label":"Cross River","value":49.4},{"label":"Ondo","value":48.7,"highlight":true},{"label":"Adamawa","value":47.8},{"label":"Borno","value":45.9},{"label":"Kwara","value":45.2},{"label":"Katsina","value":45.0},{"label":"Kaduna","value":44.1},{"label":"Plateau","value":41.2},{"label":"Niger","value":39.8},{"label":"Benue","value":36.7}],
+ "source":"SysIN Insights, Before the Ballot 2027: Nigerian States Report."}

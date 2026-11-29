@@ -1,0 +1,6 @@
+{"type":"line","title":"The *banked* finally outnumber the unbanked in Nigeria",
+ "subtitle":"Adults with and without an account at a bank or mobile-money provider, millions, 2011–2024.",
+ "unit":{"suffix":"m","decimals":1},
+ "series":[{"name":"Banked","points":{"2011":27.5,"2014":44.7,"2017":43.4,"2021":55.4,"2024":84.4}},
+           {"name":"Unbanked","points":{"2011":65.1,"2014":55.9,"2017":65.8,"2021":67.0,"2024":48.9}}],
+ "source":"SysIN Insights, Financial Inclusion Report 2026 (World Bank Global Findex)."}
