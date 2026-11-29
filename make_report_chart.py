@@ -16,7 +16,7 @@ Common fields:
 
 type "line"     (a trend over time, 1–3 series):
   "series": [{"name": "Has an account", "points": {"2011": 29.7, "2014": 44.4}}, ...]
-type "hbar"     (ranking or comparison across categories, up to 15 bars, sorted largest first):
+type "hbar"     (ranking or comparison across categories, up to 15 bars, sorted largest first; set "sort": false to keep the given order, first bar on top):
   "bars": [{"label": "Lagos", "value": 12.3, "highlight": true}, ...]
 type "columns"  (a few groups, e.g. two survey rounds or 3–6 categories, up to 3 series):
   "groups": ["2012/13", "2023/24"],
@@ -172,7 +172,7 @@ def draw_line(fig, ax, spec, unit):
 
 
 def draw_hbar(fig, ax, spec, unit):
-    bars = sorted(spec["bars"][:15], key=lambda b: b["value"])
+    bars = sorted(spec["bars"][:15], key=lambda b: b["value"]) if spec.get("sort", True) else list(reversed(spec["bars"][:15]))
     labels = [b["label"] for b in bars]
     vals = [b["value"] for b in bars]
     any_hi = any(b.get("highlight") for b in bars)
